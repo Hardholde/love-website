@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    width:90%;
+    max-width:600px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#ff4d6d;
+    margin-bottom:20px;
+}
+
+p{
+    color:#555;
+    font-size:18px;
+    line-height:1.6;
+}
+
+.buttons{
+    margin-top:30px;
+    position:relative;
+    height:100px;
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+    position:absolute;
+}
+
+#yesBtn{
+    left:35%;
+    background:#ff4d6d;
+    color:white;
+}
+
+#noBtn{
+    right:35%;
+    background:#666;
+    color:white;
+}
+
+#gallery{
+    display:none;
+}
+
+.photos{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:20px;
+}
+
+.photos img{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainPage">
+
+    <h1>Dear CHANDANI ❤️</h1>
+
+    <p>
+        I know I made mistakes and hurt you.
+        I'm truly sorry. You mean so much to me
+        and I never want to lose you.
+        Please forgive me and give us another chance. ❤️
+    </p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No </button>
+    </div>
+
+</div>
+
+<div class="container" id="gallery">
+
+    <h1>Thank You For Forgiving Me ❤️</h1>
+
+    <p>
+        Every moment with you is precious to me. 💕
+    </p>
+<h2>My Letter To You 💌</h2>
+
+<p>
+I know I've made mistakes and sirf mistake nahi but bouth zayada hurt kiya
+mene apko, and I'm truly sorry and sirf sorry kafi nahi hai i really know.
+par meh sach meh pure dil se appko chata hu chandani meh apko kabhi hurt nahi
+karna chata tha. Ap mujhe itne jaldi maaf kar diye par still apke dil me vo
+dard hai aur vo meh hamesh ke liye uss dard ko khatam karna chata hun 
+No matter what happens, every moment with you will always be special to me.
+Thank you for being a part of my life I really Love You Jaan. ❤️
+</p>
+
+
+    <div class="photos">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        <img src="photo4.jpg">
+    </div>
+<br><br>
+
+<button onclick="alert('I Love You Forever CHANDANI mere kuchupuchu ❤️')">
+    Open Surprise 🎁
+</button>
+
+</div>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+
+    let x = Math.random() * (window.innerWidth - 150);
+    let y = Math.random() * (window.innerHeight - 80);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+document.getElementById("yesBtn").onclick = function(){
+
+    document.getElementById("mainPage").style.display = "none";
+    document.getElementById("gallery").style.display = "block";
+
+    document.getElementById("music").play();
+};
+
+function createHeart(){
+
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20+20)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },5000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
